@@ -28,6 +28,7 @@ public final class Database {
             statement.execute("CREATE TABLE IF NOT EXISTS bans (uuid TEXT PRIMARY KEY, reason TEXT NOT NULL, expires INTEGER NOT NULL)");
             statement.execute("CREATE TABLE IF NOT EXISTS arenas (name TEXT PRIMARY KEY, world TEXT NOT NULL, min_x INTEGER NOT NULL, min_y INTEGER NOT NULL, min_z INTEGER NOT NULL, max_x INTEGER NOT NULL, max_y INTEGER NOT NULL, max_z INTEGER NOT NULL, spawn1 TEXT NOT NULL, spawn2 TEXT NOT NULL, kits TEXT NOT NULL)");
             statement.execute("CREATE TABLE IF NOT EXISTS loadouts (uuid TEXT NOT NULL, kit TEXT NOT NULL, items TEXT NOT NULL, PRIMARY KEY (uuid, kit))");
+            statement.execute("CREATE TABLE IF NOT EXISTS picker_items (category TEXT NOT NULL, slot INTEGER NOT NULL, item TEXT NOT NULL, PRIMARY KEY (category, slot))");
         }
     }
 

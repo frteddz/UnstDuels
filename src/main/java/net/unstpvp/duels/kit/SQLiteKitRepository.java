@@ -74,7 +74,7 @@ public final class SQLiteKitRepository implements KitRepository {
                  PreparedStatement statement = connection.prepareStatement("INSERT OR REPLACE INTO kits (name, icon, contents, enabled, hit_delay, knockback) VALUES (?, ?, ?, ?, ?, ?)")) {
                 statement.setString(1, kit.name());
                 statement.setString(2, ItemCodec.encode(kit.icon()));
-                statement.setString(3, ItemCodec.encode(kit.contents()));
+                statement.setString(3, ItemCodec.encodeSlots(kit.contents()));
                 statement.setInt(4, kit.enabled() ? 1 : 0);
                 statement.setInt(5, kit.hitDelay());
                 statement.setDouble(6, kit.knockback());
@@ -99,7 +99,7 @@ public final class SQLiteKitRepository implements KitRepository {
     private Kit read(ResultSet result) throws Exception {
         String name = result.getString("name");
         ItemStack icon = ItemCodec.decodeOne(result.getString("icon"));
-        List<ItemStack> contents = ItemCodec.decode(result.getString("contents"));
+        List<ItemStack> contents = ItemCodec.decodeSlots(result.getString("contents"));
         boolean enabled = result.getInt("enabled") == 1;
         int hitDelay = result.getInt("hit_delay");
         double knockback = result.getDouble("knockback");

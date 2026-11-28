@@ -15,6 +15,7 @@ import net.unstpvp.duels.command.SpectateCommand;
 import net.unstpvp.duels.config.Messages;
 import net.unstpvp.duels.effects.Effects;
 import net.unstpvp.duels.kit.KitRepository;
+import net.unstpvp.duels.kit.PickerCatalogService;
 import net.unstpvp.duels.kit.SQLiteKitRepository;
 import net.unstpvp.duels.listener.PluginListener;
 import net.unstpvp.duels.match.Match;
@@ -37,6 +38,7 @@ public final class UnstDuelsPlugin extends JavaPlugin {
     private Messages messages;
     private Database database;
     private KitRepository kits;
+    private PickerCatalogService pickerCatalog;
     private SettingsService settings;
     private StatsService stats;
     private BanService bans;
@@ -65,6 +67,7 @@ public final class UnstDuelsPlugin extends JavaPlugin {
             }
         });
         kits = new SQLiteKitRepository(this, database);
+        pickerCatalog = new PickerCatalogService(this, database);
         settings = new SettingsService(this, database);
         stats = new StatsService(this, database);
         bans = new BanService(this, database);
@@ -137,6 +140,10 @@ public final class UnstDuelsPlugin extends JavaPlugin {
 
     public KitRepository kits() {
         return kits;
+    }
+
+    public PickerCatalogService pickerCatalog() {
+        return pickerCatalog;
     }
 
     public SettingsService settings() {

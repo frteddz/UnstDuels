@@ -31,6 +31,41 @@ public final class ItemCodec {
         return encode(List.of(item));
     }
 
+    public static String encodeSlots(List<ItemStack> items) {
+        YamlConfiguration yaml = new YamlConfiguration();
+        List<Map<String, Object>> data = new ArrayList<>();
+        for (int i = 0; i < 41; i++) {
+            ItemStack item = i < items.size() && items.get(i) != null ? items.get(i) : new ItemStack(Material.AIR);
+            data.add(item.serialize());
+        }
+        yaml.set("items", data);
+        return Base64.getEncoder().encodeToString(yaml.saveToString().getBytes(StandardCharsets.UTF_8));
+    }
+
+    public static List<ItemStack> decodeSlots(String value) {
+        List<ItemStack> items = new ArrayList<>();
+        for (int i = 0; i < 41; i++) {
+            items.add(new ItemStack(Material.AIR));
+        }
+        if (value == null || value.isBlank()) {
+            return items;
+        }
+        try {
+            String text = new String(Base64.getDecoder().decode(value), StandardCharsets.UTF_8);
+            YamlConfiguration yaml = new YamlConfiguration();
+            yaml.loadFromString(text);
+            List<?> raw = yaml.getList("items", List.of());
+            for (int i = 0; i < Math.min(raw.size(), 41); i++) {
+                if (raw.get(i) instanceof Map<?, ?> map) {
+                    items.set(i, ItemStack.deserialize(castMap(map)));
+                }
+            }
+            return items;
+        } catch (Exception exception) {
+            return items;
+        }
+    }
+
     public static List<ItemStack> decode(String value) {
         if (value == null || value.isBlank()) {
             return List.of();
