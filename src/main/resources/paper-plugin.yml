@@ -1,5 +1,5 @@
 name: UnstDuels
-version: '0.1.2'
+version: '0.2.0'
 main: net.unstpvp.duels.UnstDuelsPlugin
 api-version: '1.21'
 description: Kit based duels for UnstPvP
