@@ -53,7 +53,9 @@ public final class QueueManager {
         ItemDisplay display = player.getWorld().spawn(location, ItemDisplay.class, entity -> {
             entity.setItemStack(kit.icon());
             entity.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
-            entity.setBillboard(org.bukkit.entity.Display.Billboard.CENTER);
+            entity.setBillboard(org.bukkit.entity.Display.Billboard.FIXED);
+            entity.setDisplayWidth(0.4F);
+            entity.setDisplayHeight(0.4F);
             entity.setInvulnerable(true);
         });
         hats.put(player.getUniqueId(), display);

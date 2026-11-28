@@ -72,8 +72,27 @@ public final class MatchManager {
     private void prepare(Match match) {
         for (Player player : List.of(match.first(), match.second())) {
             player.getInventory().clear();
-            for (ItemStack item : match.kit().contents()) {
-                player.getInventory().addItem(item);
+            List<ItemStack> contents = match.kit().contents();
+            for (int i = 0; i < 36 && i < contents.size(); i++) {
+                ItemStack item = contents.get(i);
+                if (item != null && !item.getType().isAir()) {
+                    player.getInventory().addItem(item);
+                }
+            }
+            if (contents.size() > 36) {
+                player.getInventory().setHelmet(contents.get(36));
+            }
+            if (contents.size() > 37) {
+                player.getInventory().setChestplate(contents.get(37));
+            }
+            if (contents.size() > 38) {
+                player.getInventory().setLeggings(contents.get(38));
+            }
+            if (contents.size() > 39) {
+                player.getInventory().setBoots(contents.get(39));
+            }
+            if (contents.size() > 40) {
+                player.getInventory().setItemInOffHand(contents.get(40));
             }
         }
         match.first().teleport(match.spawnFirst());
