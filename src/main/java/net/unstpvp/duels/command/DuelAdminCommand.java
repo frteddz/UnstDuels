@@ -121,22 +121,17 @@ public final class DuelAdminCommand implements TabExecutor {
                 plugin.matches().forceEnd(target);
                 plugin.messages().send(player, "admin.match-ended", Placeholder.unparsed("player", target.getName()));
             }
-            case "duelban" -> {
-                if (args.length < 2) {
-                    usage(player, "/duelban <player> [duration] [reason]");
-                    return true;
-                }
-                Player target = Bukkit.getPlayerExact(args[1]);
-                if (target == null) {
-                    plugin.messages().send(player, "player-not-found", Placeholder.unparsed("name", args[1]));
-                    return true;
-                }
-                long expires = args.length > 2 && !args[2].equalsIgnoreCase("forever")
-                        ? System.currentTimeMillis() + parseDuration(args[2]) : 0;
-                String reason = args.length > 3 ? String.join(" ", Arrays.copyOfRange(args, 3, args.length)) : "Duel ban";
-                plugin.bans().ban(target.getUniqueId(), expires, reason);
-                plugin.messages().send(player, "admin.banned", Placeholder.unparsed("player", target.getName()));
-            }
+            case "duelban" -> player.showDialog(Dialogs.banName(plugin.messages(), name ->
+                    player.showDialog(Dialogs.banDetails(plugin.messages(), choice -> {
+                        Player target = Bukkit.getPlayerExact(name);
+                        if (target == null) {
+                            plugin.messages().send(player, "player-not-found", Placeholder.unparsed("name", name));
+                            return;
+                        }
+                        long expires = System.currentTimeMillis() + parseDuration(choice.duration());
+                        plugin.bans().ban(target.getUniqueId(), expires, choice.reason());
+                        plugin.messages().send(player, "admin.banned", Placeholder.unparsed("player", target.getName()));
+                    }))));
             case "duelunban" -> {
                 if (args.length < 2) {
                     usage(player, "/duelunban <player>");
@@ -205,6 +200,8 @@ public final class DuelAdminCommand implements TabExecutor {
             char unit = value.charAt(value.length() - 1);
             return switch (unit) {
                 case 'd' -> amount * 86400000L;
+                case 'w' -> amount * 7 * 86400000L;
+                case 'y' -> amount * 365 * 86400000L;
                 case 'h' -> amount * 3600000L;
                 default -> amount * 60000L;
             };
