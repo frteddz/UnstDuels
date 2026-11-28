@@ -1,7 +1,7 @@
 package net.unstpvp.duels.command;
 
 import net.unstpvp.duels.UnstDuelsPlugin;
-import net.unstpvp.duels.gui.chest.Menus;
+import net.unstpvp.duels.gui.dialog.Dialogs;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
@@ -33,7 +33,7 @@ public final class QueueCommand implements TabExecutor {
                 plugin.messages().send(player, "queue.empty");
                 return;
             }
-            player.openInventory(Menus.kitSelector(plugin.messages(), enabled, kit -> plugin.queue().join(player, kit)));
+            player.showDialog(Dialogs.kitPicker(plugin.messages(), enabled, kit -> plugin.queue().join(player, kit)));
             plugin.messages().send(player, "queue.opened");
         }));
         return true;

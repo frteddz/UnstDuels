@@ -3,6 +3,7 @@ package net.unstpvp.duels.command;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.unstpvp.duels.UnstDuelsPlugin;
 import net.unstpvp.duels.gui.chest.Menus;
+import net.unstpvp.duels.gui.dialog.Dialogs;
 import net.unstpvp.duels.kit.Kit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -32,7 +33,7 @@ public final class KitEditorCommand implements TabExecutor {
                 plugin.messages().send(player, "queue.empty");
                 return;
             }
-            player.openInventory(Menus.kitSelector(plugin.messages(), enabled, kit -> openEditor(player, kit)));
+            player.showDialog(Dialogs.kitPicker(plugin.messages(), enabled, kit -> openEditor(player, kit)));
         }));
         return true;
     }

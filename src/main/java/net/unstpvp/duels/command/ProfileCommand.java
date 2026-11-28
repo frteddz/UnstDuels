@@ -2,6 +2,7 @@ package net.unstpvp.duels.command;
 
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.unstpvp.duels.UnstDuelsPlugin;
+import net.unstpvp.duels.gui.chest.ProfileGui;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -22,11 +23,10 @@ public final class ProfileCommand implements TabExecutor {
         var offline = target == null ? Bukkit.getOfflinePlayer(name) : target;
         plugin.stats().get(offline.getUniqueId()).thenAccept(stats ->
                 plugin.getServer().getScheduler().runTask(plugin, () -> {
-                    plugin.messages().send(sender, "profile.header", Placeholder.unparsed("player", offline.getName() == null ? name : offline.getName()));
-                    plugin.messages().send(sender, "profile.wins", Placeholder.unparsed("wins", String.valueOf(stats.wins())));
-                    plugin.messages().send(sender, "profile.losses", Placeholder.unparsed("losses", String.valueOf(stats.losses())));
-                    plugin.messages().send(sender, "profile.kd", Placeholder.unparsed("kd", String.format("%.2f", stats.kd())));
-                    plugin.messages().send(sender, "profile.playtime", Placeholder.unparsed("playtime", stats.playTime() / 60 + "m"));
+                    if (!(sender instanceof Player player)) {
+                        return;
+                    }
+                    new ProfileGui(plugin, player, offline.getName() == null ? name : offline.getName(), stats).open();
                 }));
     }
 
